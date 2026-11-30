@@ -43,7 +43,7 @@ local function open_terminal(argv)
     vim.notify("fortran.nvim: failed to start terminal process", vim.log.levels.ERROR)
     return
   end
-  vim.cmd("startinsert")
+  -- vim.cmd("startinsert")
 end
 
 local function fpm_argv(subcommand, user_args)
