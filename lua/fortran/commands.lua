@@ -51,9 +51,11 @@ local function fpm_argv(subcommand, user_args)
   local argv = { opts.path, subcommand }
 
   if subcommand ~= "help" or subcommand ~= "clean" or subcommand ~= "new" then
+    vim.list_extend(argv, user_args)
     return argv
   end
 
+  vim.list_extend(argv, user_args)
   vim.list_extend(argv, opts)
   return argv
 end
