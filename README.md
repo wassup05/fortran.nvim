@@ -19,6 +19,15 @@ A lua plugin for making it easy to work with [Fortran](https://fortran-lang.org/
 
 ### Installation
 
+### `vim.pack.add`
+
+```lua
+vim.pack.add({"https://github.com/wassup05/fortran.nvim"})
+
+-- This is required for now as `vim.pack` doesn't call `setup`.
+require("fortran").setup({})
+```
+
 ### [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
