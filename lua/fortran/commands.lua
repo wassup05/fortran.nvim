@@ -60,18 +60,6 @@ local function fpm_argv(subcommand, user_args)
   return argv
 end
 
-local function lines_equal(left, right)
-  if #left ~= #right then
-    return false
-  end
-  for index, line in ipairs(left) do
-    if line ~= right[index] then
-      return false
-    end
-  end
-  return true
-end
-
 local function split_formatted_output(output)
   local lines = vim.split(output or "", "\n", { plain = true })
   if #lines > 1 and lines[#lines] == "" then
@@ -133,9 +121,7 @@ local function format_buffer(bufnr, opts)
   end
 
   local formatted = split_formatted_output(result.stdout)
-  if not lines_equal(lines, formatted) then
-    api.nvim_buf_set_lines(bufnr, 0, -1, false, formatted)
-  end
+  api.nvim_buf_set_lines(bufnr, 0, -1, false, formatted)
   return true
 end
 
